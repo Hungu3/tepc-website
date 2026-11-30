@@ -1,7 +1,15 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { portalFooter, portalPages } from '@/data/portal';
 import { useLanguage } from '@/lib/LanguageContext';
+
+const heroImages = [
+  'https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=2000&q=85',
+  'https://images.unsplash.com/photo-1552664730-d307ca884978?w=2000&q=85',
+  'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=2000&q=85',
+  'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=2000&q=85',
+];
 
 interface LocalizedContent {
   en: string;
@@ -16,8 +24,16 @@ export default function PortalContentPage({
   cmsContent: Record<string, LocalizedContent>;
 }) {
   const { language } = useLanguage();
+  const [activeHeroImage, setActiveHeroImage] = useState(0);
   const content = portalPages[language][page];
   const tagline = portalFooter[language].tagline;
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveHeroImage((index) => (index + 1) % heroImages.length);
+    }, 5000);
+    return () => window.clearInterval(interval);
+  }, []);
 
   if (!content) return null;
   const usedKeys = new Set(['title', 'intro']);
@@ -30,8 +46,19 @@ export default function PortalContentPage({
 
   return (
     <>
-      <section className="bg-gradient-to-br from-primary-dark via-primary to-green-800 text-white">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section className="relative isolate overflow-hidden bg-primary-dark text-white">
+        {heroImages.map((image, index) => (
+          <div
+            key={image}
+            className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${
+              activeHeroImage === index ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{ backgroundImage: `url("${image}")` }}
+            aria-hidden="true"
+          />
+        ))}
+        <div className="absolute inset-0 bg-gray-950/65" aria-hidden="true" />
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <p className="mb-3 text-sm font-bold uppercase tracking-[0.18em] text-gold">TePC – Tanzania</p>
           <h1 className="max-w-4xl text-4xl font-extrabold leading-tight sm:text-5xl">{title}</h1>
           <p className="mt-5 max-w-3xl text-lg leading-relaxed text-green-50">{intro}</p>

@@ -2,7 +2,8 @@
 
 import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import { updatePageContent } from '@/lib/page-content';
+import { deletePageContent, updatePageContent } from '@/lib/page-content';
+import { TrashIcon } from '@/components/Icons';
 
 interface ContentValue {
   en: string;
@@ -23,6 +24,8 @@ export default function PageContentForm({
   const [newKey, setNewKey] = useState('');
   const [status, setStatus] = useState<SaveStatus>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [statusMessage, setStatusMessage] = useState('');
+  const [deletingKey, setDeletingKey] = useState<string | null>(null);
 
   function updateValue(key: string, language: keyof ContentValue, value: string) {
     setValues((current) => ({
@@ -31,6 +34,7 @@ export default function PageContentForm({
     }));
     setStatus('idle');
     setErrorMessage('');
+    setStatusMessage('');
   }
 
   function addBlock() {
@@ -45,16 +49,42 @@ export default function PageContentForm({
     event.preventDefault();
     setStatus('saving');
     setErrorMessage('');
+    setStatusMessage('');
 
     try {
       for (const [key, value] of Object.entries(values)) {
         await updatePageContent(pageSlug, key, value.en, value.sw);
       }
       setStatus('success');
+      setStatusMessage('Page content saved successfully.');
       router.refresh();
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : 'Unable to save page content.');
       setStatus('error');
+    }
+  }
+
+  async function deleteBlock(key: string) {
+    if (!window.confirm(`Delete the "${key}" content block? This cannot be undone.`)) return;
+    setDeletingKey(key);
+    setStatus('idle');
+    setErrorMessage('');
+    setStatusMessage('');
+    try {
+      await deletePageContent(pageSlug, key);
+      setValues((current) => {
+        const remaining = { ...current };
+        delete remaining[key];
+        return remaining;
+      });
+      setStatus('success');
+      setStatusMessage(`"${key}" was deleted.`);
+      router.refresh();
+    } catch (error) {
+      setStatus('error');
+      setErrorMessage(error instanceof Error ? error.message : 'Unable to delete page content.');
+    } finally {
+      setDeletingKey(null);
     }
   }
 
@@ -87,6 +117,17 @@ export default function PageContentForm({
       {Object.entries(values).map(([key, value]) => (
         <fieldset key={key} className="grid gap-4 rounded-xl border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900 sm:grid-cols-2">
           <legend className="max-w-full break-all px-2 font-semibold">{key}</legend>
+          <div className="flex justify-end sm:col-span-2">
+            <button
+              type="button"
+              onClick={() => deleteBlock(key)}
+              disabled={deletingKey !== null || status === 'saving'}
+              className="inline-flex items-center gap-2 rounded-lg border border-red-300 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-red-800 dark:text-red-300 dark:hover:bg-red-950"
+            >
+              <TrashIcon className="h-4 w-4" />
+              {deletingKey === key ? 'Deleting…' : 'Delete'}
+            </button>
+          </div>
           <div>
             <label htmlFor={`${key}-en`} className="mb-1 block text-sm font-medium">English</label>
             <textarea
@@ -118,12 +159,12 @@ export default function PageContentForm({
 
       <button
         type="submit"
-        disabled={status === 'saving' || !Object.keys(values).length}
+        disabled={status === 'saving' || deletingKey !== null || !Object.keys(values).length}
         className="rounded-lg bg-primary px-5 py-2.5 font-semibold text-white hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-60"
       >
         {status === 'saving' ? 'Saving…' : 'Save Changes'}
       </button>
-      {status === 'success' && <p role="status" className="font-semibold text-green-700">Page content saved successfully.</p>}
+      {status === 'success' && <p role="status" className="font-semibold text-green-700">{statusMessage}</p>}
       {status === 'error' && <p role="alert" className="font-semibold text-red-700">{errorMessage}</p>}
     </form>
   );

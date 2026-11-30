@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAnnouncementBySlug } from '@/lib/announcements-db';
@@ -10,6 +9,7 @@ import { SITE_URL, getYouTubeId } from '@/lib/utils';
 import Translation from '@/components/Translation';
 import LocalizedDate from '@/components/LocalizedDate';
 import TranslatedCategory from '@/components/TranslatedCategory';
+import AnnouncementGallery from '@/components/AnnouncementGallery';
 
 interface PageProps {
   params: { slug: string };
@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     openGraph: {
       title: item.title,
       description: item.excerpt,
-      images: [{ url: item.image }],
+      images: item.images[0] ? [{ url: item.images[0] }] : undefined,
       type: 'article',
       locale: 'en_TZ',
     },
@@ -58,16 +58,7 @@ export default async function AnnouncementPage({ params }: PageProps) {
 
       <h1 className="mb-6 text-3xl font-extrabold leading-tight text-gray-900">{item.title}</h1>
 
-      <div className="relative mb-8 h-64 w-full overflow-hidden rounded-xl sm:h-96">
-        <Image
-          src={item.image?.trim() || '/logo.png'}
-          alt={item.title}
-          fill
-          priority
-          sizes="(min-width: 768px) 768px, 100vw"
-          className="object-cover"
-        />
-      </div>
+      <AnnouncementGallery images={item.images} title={item.title} />
 
       <div
         className="article-content text-gray-800 dark:text-gray-200"

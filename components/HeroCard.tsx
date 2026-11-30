@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import type { Announcement } from '@/data/announcements';
+import AnnouncementImageCarousel from './AnnouncementImageCarousel';
 import { ArrowRightIcon } from './Icons';
 import Translation from './Translation';
 import LocalizedDate from './LocalizedDate';
@@ -10,14 +10,11 @@ export default function HeroCard({ item }: { item: Announcement }) {
   return (
     <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-md dark:border-gray-700 dark:bg-gray-900 md:grid md:grid-cols-2">
       <div className="relative h-64 w-full md:h-auto md:min-h-[360px]">
-        <Image
-          src={item.image?.trim() || '/logo.png'}
-          alt={item.title}
-          fill
+        <AnnouncementImageCarousel
+          images={item.images}
+          title={item.title}
           priority
-          unoptimized
           sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover"
         />
       </div>
       <div className="flex flex-col justify-center p-6 sm:p-8">

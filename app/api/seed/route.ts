@@ -12,7 +12,7 @@ export async function POST(request: Request) {
 
   const rows = announcements.map((item) => ({
     slug: item.slug, title: item.title, category: toNewsCategory(item.category), date: item.date,
-    excerpt: item.excerpt, content: item.content, image: item.image,
+    excerpt: item.excerpt, content: item.content, images: item.images,
     videoUrl: item.videoUrl ?? null, pdfUrl: item.pdfUrl ?? null,
     author: item.author ?? null, featured: item.featured ?? false,
   }));

@@ -96,3 +96,30 @@ export async function updatePageContent(
   revalidatePath(`/${pageSlug}`, 'page');
   revalidatePath('/', 'layout');
 }
+
+export async function deletePageContent(
+  pageSlug: string,
+  sectionKey: string,
+): Promise<void> {
+  if (!editablePageSlugs.has(pageSlug)) {
+    throw new Error('This page does not support editable content.');
+  }
+  if (typeof sectionKey !== 'string' || !sectionKey.trim() || sectionKey.length > 100) {
+    throw new Error('Enter a valid content key.');
+  }
+
+  const { supabase } = await requireProfile(['admin']);
+  const { error } = await supabase
+    .from('page_contents')
+    .delete()
+    .eq('page_slug', pageSlug)
+    .eq('section_key', sectionKey.trim());
+
+  if (error) {
+    console.error(`Unable to delete "${pageSlug}/${sectionKey}":`, error.message);
+    throw new Error('Unable to delete page content.');
+  }
+
+  revalidatePath(`/${pageSlug}`, 'page');
+  revalidatePath('/', 'layout');
+}

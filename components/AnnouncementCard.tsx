@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import type { Announcement } from '@/data/announcements';
+import AnnouncementImageCarousel from './AnnouncementImageCarousel';
 import Translation from './Translation';
 import LocalizedDate from './LocalizedDate';
 import TranslatedCategory from './TranslatedCategory';
@@ -9,13 +9,10 @@ export default function AnnouncementCard({ item }: { item: Announcement }) {
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-lg dark:border-gray-700 dark:bg-gray-900">
       <div className="relative h-48 w-full">
-        <Image
-          src={item.image?.trim() || '/logo.png'}
-          alt={item.title}
-          fill
-          unoptimized
+        <AnnouncementImageCarousel
+          images={item.images}
+          title={item.title}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          className="object-cover"
         />
         <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide text-gray-900">
           <TranslatedCategory category={item.category} />

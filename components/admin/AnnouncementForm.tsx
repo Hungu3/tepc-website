@@ -26,18 +26,30 @@ export default function AnnouncementForm({ initial, eventOnly = false, returnTo 
     }
 
     const supabase = createClient();
-    let image = String(values.get('existingImage') ?? '');
-    const file = values.get('imageFile');
-    if (file instanceof File && file.size > 0) {
+    let images: string[];
+    try {
+      const currentImages: unknown = JSON.parse(String(values.get('existingImages') ?? '[]'));
+      if (!Array.isArray(currentImages) || !currentImages.every((image) => typeof image === 'string')) {
+        throw new Error('Invalid image list');
+      }
+      images = currentImages;
+    } catch {
+      setError('Unable to read the current image list. Reload the page and try again.');
+      setBusy(false);
+      return;
+    }
+
+    const files = values.getAll('imageFiles').filter((file): file is File => file instanceof File && file.size > 0);
+    for (const [index, file] of files.entries()) {
       const extension = file.name.split('.').pop()?.replace(/[^a-zA-Z0-9]/g, '') || 'image';
-      const path = `${slug}/${Date.now()}.${extension}`;
+      const path = `${slug}/${Date.now()}-${index}.${extension}`;
       const { error: uploadError } = await supabase.storage.from('tepc-images').upload(path, file, { upsert: false });
       if (uploadError) {
         setError(`Image upload failed: ${uploadError.message}`);
         setBusy(false);
         return;
       }
-      image = supabase.storage.from('tepc-images').getPublicUrl(path).data.publicUrl;
+      images.push(supabase.storage.from('tepc-images').getPublicUrl(path).data.publicUrl);
     }
     const selectedCategory = values.get('category');
     const category = eventOnly
@@ -57,7 +69,7 @@ export default function AnnouncementForm({ initial, eventOnly = false, returnTo 
       date: String(values.get('date') ?? ''),
       excerpt: String(values.get('excerpt') ?? '').trim(),
       content: String(values.get('content') ?? '').trim(),
-      image,
+      images,
       videoUrl: String(values.get('videoUrl') ?? '').trim() || null,
       pdfUrl: String(values.get('pdfUrl') ?? '').trim() || null,
       author: String(values.get('author') ?? '').trim() || null,
@@ -78,7 +90,7 @@ export default function AnnouncementForm({ initial, eventOnly = false, returnTo 
 
   return (
     <form onSubmit={submit} className="space-y-5 rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-700 dark:bg-gray-900">
-      <input type="hidden" name="existingImage" value={initial?.image ?? ''} />
+      <input type="hidden" name="existingImages" value={JSON.stringify(initial?.images ?? [])} />
       <div className="grid gap-5 md:grid-cols-2">
         <Field name="slug" label="Slug" defaultValue={initial?.slug} required />
         <Field name="title" label="Title" defaultValue={initial?.title} required />
@@ -90,7 +102,7 @@ export default function AnnouncementForm({ initial, eventOnly = false, returnTo 
         <Field name="pdfUrl" label="PDF URL" defaultValue={initial?.pdfUrl} type="url" />
         <div className="md:col-span-2"><label htmlFor="announcement-excerpt" className="mb-1 block text-sm font-semibold">Excerpt</label><textarea id="announcement-excerpt" name="excerpt" defaultValue={initial?.excerpt} required rows={3} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white" /></div>
         <div className="md:col-span-2"><label htmlFor="announcement-content" className="mb-1 block text-sm font-semibold">Content (HTML)</label><textarea id="announcement-content" name="content" defaultValue={initial?.content} required rows={12} className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 font-mono text-sm text-gray-900 dark:border-gray-600 dark:bg-gray-800 dark:text-white" /></div>
-        <div className="md:col-span-2"><label htmlFor="announcement-image" className="mb-1 block text-sm font-semibold">Image</label><input id="announcement-image" name="imageFile" type="file" accept="image/*" className="block w-full text-sm" />{initial?.image && <p className="mt-1 break-all text-xs text-gray-500">Current image: {initial.image}</p>}</div>
+        <div className="md:col-span-2"><label htmlFor="announcement-images" className="mb-1 block text-sm font-semibold">Images</label><input id="announcement-images" name="imageFiles" type="file" accept="image/*" multiple className="block w-full text-sm" />{initial?.images.length ? <p className="mt-1 break-all text-xs text-gray-500">Current images: {initial.images.join(', ')}</p> : null}</div>
       </div>
       <label className="flex items-center gap-2 text-sm font-semibold"><input name="featured" type="checkbox" defaultChecked={initial?.featured} className="h-4 w-4 accent-primary" /> Featured on home page</label>
       {error && <p role="alert" className="text-sm text-red-700 dark:text-red-300">{error}</p>}

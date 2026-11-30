@@ -21,7 +21,7 @@ export interface Announcement {
   date: string; // YYYY-MM-DD
   excerpt: string;
   content: string; // HTML
-  image: string;
+  images: string[];
   videoUrl?: string;
   pdfUrl?: string;
   author?: string;
@@ -67,7 +67,7 @@ export const announcements: Announcement[] = [
     date: '2026-01-20',
     excerpt:
       'TePC invites women and youth in Kasulu to a hands-on training on producing soap, petroleum jelly, and hygiene products for immediate income generation.',
-    image: img('photo-1556742049-0cfed4f6a45d'),
+    images: [img('photo-1556742049-0cfed4f6a45d')],
     videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
     author: 'TePC Programs Team',
     featured: true,
@@ -92,7 +92,7 @@ ${contact}`,
     date: '2026-02-10',
     excerpt:
       'TePC launches its 2026 women empowerment cohort in Kigoma, providing training, starter kits, and mentorship to 70 women.',
-    image: img('photo-1521737711867-e3b97375f902'),
+    images: [img('photo-1521737711867-e3b97375f902')],
     pdfUrl: 'https://drive.google.com/file/d/1samplePDF/view',
     author: 'TePC Programs Team',
     content: `<p>TePC – Tanzania is proud to announce the launch of its <strong>2026 Women Empowerment Program</strong> in Kigoma. The program will support <strong>70 women</strong> with practical training, starter kits, and ongoing mentorship so they can start or strengthen small businesses.</p>
@@ -115,7 +115,7 @@ ${contact}`,
     date: '2026-02-25',
     excerpt:
       'A five-day intensive program equipping 140 youth with entrepreneurship, financial literacy, and micro-enterprise skills.',
-    image: img('photo-1552664730-d307ca884978'),
+    images: [img('photo-1552664730-d307ca884978')],
     videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
     author: 'TePC Programs Team',
     content: `<p>TePC – Tanzania is running a <strong>five-day intensive entrepreneurship training</strong> for young people in the Katavi Region. The program equips youth with the practical knowledge needed to turn ideas into income-generating businesses.</p>
@@ -139,7 +139,7 @@ ${contact}`,
     date: '2026-03-05',
     excerpt:
       'TePC is offering small business grants to active CBO members to scale micro-enterprises and community income-generating activities.',
-    image: img('photo-1554224155-6726b3ff858f'),
+    images: [img('photo-1554224155-6726b3ff858f')],
     pdfUrl: 'https://drive.google.com/file/d/1samplePDF/view',
     author: 'TePC Enterprise Support Unit',
     featured: true,
@@ -162,7 +162,7 @@ ${contact}`,
     date: '2026-03-20',
     excerpt:
       'A two-day conference bringing together 45 community-based organizations from Kigoma and Katavi to strengthen governance and sustainability.',
-    image: img('photo-1540575467063-178a50c2df87'),
+    images: [img('photo-1540575467063-178a50c2df87')],
     videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
     author: 'TePC Events Team',
     content: `<p>TePC – Tanzania will host a <strong>two-day Capacity Building Conference</strong> in Kigoma, bringing together <strong>45 community-based organizations</strong> from Kigoma and Katavi. The conference aims to strengthen CBOs so they can participate more effectively in sustainable development.</p>
@@ -184,7 +184,7 @@ ${contact}`,
     date: '2026-04-08',
     excerpt:
       "TePC's inclusive program provides accessible, practical skills training to persons with hearing and physical impairments.",
-    image: img('photo-1517245386807-bb43f82c33c4'),
+    images: [img('photo-1517245386807-bb43f82c33c4')],
     author: 'TePC Inclusion Team',
     content: `<p>TePC – Tanzania is committed to making sure that no one is left behind. Our <strong>Inclusive Support for Vulnerable Groups</strong> program offers accessible, practical skills training to <strong>persons with hearing and physical impairments</strong>.</p>
 <h3>Our Inclusive Approach</h3>
@@ -205,7 +205,7 @@ ${contact}`,
     date: '2026-04-22',
     excerpt:
       'TePC welcomes development partners, donors, and international organizations to co-design scalable livelihood interventions.',
-    image: img('photo-1521791136064-7986c2920216'),
+    images: [img('photo-1521791136064-7986c2920216')],
     pdfUrl: 'https://drive.google.com/file/d/1samplePDF/view',
     author: 'TePC Executive Office',
     content: `<p>TePC – Tanzania welcomes <strong>development partners, donors, and international organizations</strong> interested in co-designing scalable livelihood interventions in Tanzania. We have delivered many community training sessions without external funding, and we are now ready to grow with trusted partners.</p>
@@ -229,7 +229,7 @@ ${contact}`,
     date: '2026-05-15',
     excerpt:
       'All TePC member CBOs are invited to the 2026 annual meeting for governance updates, financial reports, and 2027 planning.',
-    image: img('photo-1521737604893-d14cc237f11d'),
+    images: [img('photo-1521737604893-d14cc237f11d')],
     author: 'TePC Events Team',
     content: `<p>All member CBOs of TePC – Tanzania are invited to the <strong>2026 Annual General Meeting</strong> in Kasulu. This is the key moment of the year for members to review progress and shape the future of the organization.</p>
 <h3>Meeting Agenda</h3>
@@ -249,7 +249,7 @@ ${contact}`,
     date: '2026-06-01',
     excerpt:
       "TePC's research unit is launching an applied study on rural survival economies, informal businesses, and skills gaps.",
-    image: img('photo-1460925895917-afdab827c52f'),
+    images: [img('photo-1460925895917-afdab827c52f')],
     pdfUrl: 'https://drive.google.com/file/d/1samplePDF/view',
     author: 'TePC Research Unit',
     content: `<p>As a policy-oriented think-tank, TePC – Tanzania is launching an <strong>applied research study on the rural economies of Kigoma and Katavi</strong>. The study will examine how households survive and earn income, how informal businesses operate, and where important skills gaps exist.</p>
@@ -272,7 +272,7 @@ ${contact}`,
     date: '2026-06-20',
     excerpt:
       'A new program supporting young farmers and livestock keepers with training, market linkages, and small startup capital.',
-    image: img('photo-1625246333195-78d9c38ad449'),
+    images: [img('photo-1625246333195-78d9c38ad449')],
     videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
     author: 'TePC Programs Team',
     content: `<p>TePC – Tanzania is opening a new opportunity for young farmers and livestock keepers: the <strong>Youth Agribusiness &amp; Livestock Program 2026</strong>. The program helps young people turn farming into a profitable, sustainable business.</p>

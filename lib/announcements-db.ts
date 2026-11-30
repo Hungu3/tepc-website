@@ -9,7 +9,7 @@ interface AnnouncementRow {
   date: string;
   excerpt: string;
   content: string;
-  image: string;
+  images: string[];
   videoUrl: string | null;
   pdfUrl: string | null;
   author: string | null;
@@ -24,7 +24,7 @@ function fromRow(row: AnnouncementRow): Announcement {
     date: row.date,
     excerpt: row.excerpt,
     content: row.content,
-    image: row.image,
+    images: row.images ?? [],
     videoUrl: row.videoUrl ?? undefined,
     pdfUrl: row.pdfUrl ?? undefined,
     author: row.author ?? undefined,
@@ -36,7 +36,7 @@ async function fetchAnnouncements(): Promise<Announcement[]> {
   const supabase = createClient();
   const { data, error } = await supabase
     .from('announcements')
-    .select('slug,title,category,date,excerpt,content,image,videoUrl,pdfUrl,author,featured')
+    .select('slug,title,category,date,excerpt,content,images,videoUrl,pdfUrl,author,featured')
     .order('date', { ascending: false });
   if (error) {
     console.error('Unable to load announcements from Supabase:', error.message);
