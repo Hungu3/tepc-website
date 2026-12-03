@@ -9,7 +9,12 @@ type SettingKey =
   | 'hero_subtitle'
   | 'contact_phone'
   | 'contact_email'
-  | 'contact_address';
+  | 'contact_address'
+  | 'nmb_account_name'
+  | 'nmb_account_number'
+  | 'nmb_swift'
+  | 'nmb_bic'
+  | 'nmb_bank_address';
 
 interface EditableSetting {
   key: SettingKey;
@@ -23,6 +28,11 @@ const settings: EditableSetting[] = [
   { key: 'contact_phone', label: 'Contact Phone' },
   { key: 'contact_email', label: 'Contact Email' },
   { key: 'contact_address', label: 'Contact Address', multiline: true },
+  { key: 'nmb_account_name', label: 'NMB Account Name' },
+  { key: 'nmb_account_number', label: 'NMB Account Number' },
+  { key: 'nmb_swift', label: 'NMB SWIFT Code' },
+  { key: 'nmb_bic', label: 'NMB BIC' },
+  { key: 'nmb_bank_address', label: 'NMB Bank Address', multiline: true },
 ];
 
 type FormValues = Record<SettingKey, { value_en: string; value_sw: string }>;

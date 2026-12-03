@@ -15,6 +15,11 @@ const editableKeys = new Set([
   'contact_phone',
   'contact_email',
   'contact_address',
+  'nmb_account_name',
+  'nmb_account_number',
+  'nmb_swift',
+  'nmb_bic',
+  'nmb_bank_address',
 ]);
 
 export async function getSiteSettings(): Promise<Record<string, SiteSetting>> {
@@ -72,4 +77,5 @@ export async function updateSiteSetting(
   revalidatePath('/');
   revalidatePath('/', 'layout');
   revalidatePath('/wasiliana');
+  revalidatePath('/donate');
 }

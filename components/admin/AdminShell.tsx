@@ -42,6 +42,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     { href: '/admin', label: 'Dashboard', visible: true },
     { href: '/admin/announcements', label: 'News & Updates', visible: profile.role === 'admin' },
     { href: '/admin/events', label: 'Events', visible: true },
+    { href: '/admin/donations', label: 'Donations', visible: profile.role === 'admin' },
     { href: '/admin/settings', label: 'Settings', visible: profile.role === 'admin' },
     { href: '/admin/settings/site', label: 'Site Content', visible: profile.role === 'admin' },
     { href: '/admin/settings/pages', label: 'Page Content', visible: profile.role === 'admin' },
